@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welkom & Thabong - AI-Powered Live News</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #FFD700;
+            --secondary: #0055A4;
+            --accent: #E03C31;
+            --dark: #2C2C2C;
+            --light: #F5F5F5;
+            --breaking: #E03C31;
+            --success: #4CAF50;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), 
+                        url('https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 1rem 0;
+            position: relative;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 2rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 6rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--dark);
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: 2px solid var(--primary);
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--primary);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--dark);
+        }
+
+        /* Breaking News Ticker */
+        .breaking-news {
+            background-color: var(--breaking);
+            color: white;
+            padding: 10px 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .breaking-label {
+            background-color: var(--dark);
+            padding: 5px 15px;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            z-index: 2;
+        }
+
+        .news-ticker {
+            margin-left: 120px;
+            white-space: nowrap;
+        }
+
+        .ticker-content {
+            display: inline-block;
+            padding-left: 100%;
+            animation: ticker 30s linear infinite;
+        }
+
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Sections */
+        .section {
+            padding: 5rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--dark);
+            font-size: 2.5rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: var(--primary);
+            margin: 10px auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Live News Feed */
+        .news-feed {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        .main-news {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .news-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .news-card.featured {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .news-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .featured .news-image {
+            height: 100%;
+        }
+
+        .news-content {
+            padding: 1.5rem;
+        }
+
+        .news-category {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--dark);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .news-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        .ai-indicator {
+            display: inline-flex;
+            align-items: center;
+            background: #f0f8ff;
+            color: #0066cc;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-left: 10px;
+        }
+
+        .ai-indicator i {
+            margin-right: 5px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.7; }
+            50% { opacity: 1; }
+            100% { opacity: 0.7; }
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 10px;
+        }
+
+        .trending-list {
+            list-style: none;
+        }
+
+        .trending-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .trending-item:last-child {
+            border-bottom: none;
+        }
+
+        .trending-item a {
+            color: var(--dark);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .trending-item a:hover {
+            color: var(--secondary);
+        }
+
+        /* AI Update Panel */
+        .ai-update-panel {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-top: 2rem;
+            border-left: 5px solid var(--primary);
+        }
+
+        .ai-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .ai-header h3 {
+            color: var(--secondary);
+            margin-right: 10px;
+        }
+
+        .update-status {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .update-status i {
+            margin-right: 5px;
+        }
+
+        .update-status.updating {
+            background: #fff3e0;
+            color: #ef6c00;
+        }
+
+        /* AI Controls */
+        .ai-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+
+        .ai-controls .btn {
+            padding: 8px 15px;
+            font-size: 0.9rem;
+        }
+
+        /* Live Update Notification */
+        .update-notification {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: var(--success);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 5px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 1000;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(0); }
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #ccc;
+            line-height: 1.6;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            color: var(--dark);
+        }
+
+        .copyright {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #444;
+            text-align: center;
+            color: #999;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+            }
+
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 0.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .news-feed {
+                grid-template-columns: 1fr;
+            }
+
+            .news-card.featured {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 3rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-landmark logo-icon"></i>
+                WELKOM & THABONG NEWS
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#news">Live News</a></li>
+                    <li><a href="#updates">AI Updates</a></li>
+                    <li><a href="#attractions">Attractions</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <h1>Welkom & Thabong Live News</h1>
+            <p>AI-Powered Updates from the Heart of the Free State</p>
+            <a href="#news" class="btn">View Latest Stories</a>
+        </section>
+    </header>
+
+    <!-- Breaking News Ticker -->
+    <div class="breaking-news">
+        <div class="breaking-label">BREAKING</div>
+        <div class="news-ticker">
+            <div class="ticker-content" id="tickerContent">
+                • New community center opening in Thabong next month • Gold prices boost local economy • Welkom High School wins provincial science competition • 
+            </div>
+        </div>
+    </div>
+
+    <!-- Live News Section -->
+    <section class="section" id="news">
+        <div class="container">
+            <h2 class="section-title">Live News Feed</h2>
+            <div class="news-feed">
+                <div class="main-news" id="mainNews">
+                    <!-- News cards will be dynamically added here -->
+                </div>
+
+                <!-- Sidebar -->
+                <div class="sidebar">
+                    <h3 class="sidebar-title">Trending Stories</h3>
+                    <ul class="trending-list" id="trendingList">
+                        <!-- Trending items will be dynamically added here -->
+                    </ul>
+
+                    <div class="ai-update-panel">
+                        <div class="ai-header">
+                            <h3>AI News Assistant</h3>
+                            <div class="update-status" id="updateStatus">
+                                <i class="fas fa-sync-alt"></i> Live Updates Active
+                            </div>
+                        </div>
+                        <p>Our AI system is continuously monitoring local events, social media, and official sources to bring you the latest news about Welkom and Thabong.</p>
+                        <p><strong>Last scan:</strong> <span id="lastScanTime">Just now</span></p>
+                        <p><strong>New stories today:</strong> <span id="storyCount">12</span></p>
+                        
+                        <div class="ai-controls">
+                            <button class="btn" id="pauseUpdates">Pause Updates</button>
+                            <button class="btn btn-outline" id="generateStory">Generate Story</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Updates Section -->
+    <section class="section" id="updates">
+        <div class="container">
+            <h2 class="section-title">AI-Generated Updates</h2>
+            <div class="news-feed">
+                <div class="main-news" id="aiUpdates">
+                    <!-- AI updates will be dynamically added here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Update Notification -->
+    <div class="update-notification" id="updateNotification">
+        <i class="fas fa-bell"></i> New story just added: <span id="notificationText"></span>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Welkom & Thabong News</h3>
+                    <p>We provide AI-powered news and updates about Welkom and Thabong, delivering the latest stories as they happen.</p>
+                    <p>Our system continuously monitors multiple sources to keep you informed about your community.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="#home">Home</a>
+                    <a href="#news">Live News</a>
+                    <a href="#updates">AI Updates</a>
+                    <a href="#attractions">Local Attractions</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Information</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Welkom News Center, Stateway, Welkom</p>
+                    <p><i class="fas fa-phone"></i> +27 57 357 2000</p>
+                    <p><i class="fas fa-envelope"></i> news@welkomthabong.co.za</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Welkom & Thabong AI News. All rights reserved. | <span id="currentYear"></span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Set current year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Initial data for news stories
+        const initialStories = [
+            {
+                id: 1,
+                title: "Thabong Residents Launch Neighborhood Watch Program",
+                category: "Community",
+                content: "In response to recent community concerns, Thabong residents have organized a neighborhood watch program with over 50 volunteers signing up in the first week. The initiative aims to improve safety and build stronger community bonds.",
+                image: "https://images.unsplash.com/photo-1589652717521-10c0d092dea9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                featured: true,
+                aiGenerated: true,
+                timestamp: "2 hours ago",
+                views: 342
+            },
+            {
+                id: 2,
+                title: "Welkom Schools See Record Matric Pass Rates",
+                category: "Education",
+                content: "Local high schools have achieved a 94% matric pass rate, the highest in five years, with several students receiving distinctions in mathematics and science.",
+                image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                featured: false,
+                aiGenerated: false,
+                timestamp: "5 hours ago",
+                views: 187
+            },
+            {
+                id: 3,
+                title: "Erfenis Dam to Host Annual Fishing Competition",
+                category: "Tourism",
+                content: "The popular fishing spot will welcome anglers from across the province for the annual competition next month, with prizes totaling R50,000.",
+                image: "https://images.unsplash.com/photo-1574362848142-4dde46f9f4ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                featured: false,
+                aiGenerated: true,
+                timestamp: "8 hours ago",
+                views: 243
+            }
+        ];
+
+        const initialTrending = [
+            "New shopping complex development approved for Welkom CBD",
+            "Local artist from Thabong gains national recognition",
+            "Mining company announces 200 new jobs for Welkom residents",
+            "Community garden initiative yields first harvest in Thabong",
+            "Welkom to host Free State cultural festival next month"
+        ];
+
+        const initialAIUpdates = [
+            {
+                id: 101,
+                title: "Local Business Growth Exceeds Provincial Average",
+                category: "Economy",
+                content: "According to AI analysis of recent economic data, Welkom has seen a 7.3% growth in small businesses, outperforming the provincial average of 5.1%.",
+                image: "https://images.unsplash.com/photo-1591871937571-ee8c90d6c069?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                aiType: "Analysis",
+                timestamp: "1 hour ago"
+            },
+            {
+                id: 102,
+                title: "Weekend Weather Ideal for Outdoor Markets",
+                category: "Events",
+                content: "AI analysis of weather patterns predicts perfect conditions for this weekend's markets in both Welkom and Thabong, with sunny skies and mild temperatures expected.",
+                image: "https://images.unsplash.com/photo-1551966775-a4ddc8df052b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                aiType: "Forecast",
+                timestamp: "3 hours ago"
+            }
+        ];
+
+        // AI-generated content database
+        const aiContent = {
+            categories: ["Community", "Education", "Tourism", "Economy", "Sports", "Health", "Infrastructure"],
+            locations: ["Welkom", "Thabong", "Hennenman", "Allanridge", "Odendaalsrus"],
+            events: [
+                "community meeting", "sports tournament", "cultural festival", "business conference", 
+                "educational workshop", "health screening", "infrastructure project"
+            ],
+            outcomes: [
+                "received positive feedback", "achieved record participation", "exceeded expectations",
+                "addressed community concerns", "boosted local economy", "improved public services"
+            ]
+        };
+
+        // State management
+        let stories = [...initialStories];
+        let trending = [...initialTrending];
+        let aiUpdates = [...initialAIUpdates];
+        let isUpdating = true;
+        let storyCount = 12;
+        let updateInterval;
+
+        // DOM elements
+        const mainNews = document.getElementById('mainNews');
+        const trendingList = document.getElementById('trendingList');
+        const aiUpdatesContainer = document.getElementById('aiUpdates');
+        const lastScanTime = document.getElementById('lastScanTime');
+        const storyCountElement = document.getElementById('storyCount');
+        const updateStatus = document.getElementById('updateStatus');
+        const pauseUpdatesBtn = document.getElementById('pauseUpdates');
+        const generateStoryBtn = document.getElementById('generateStory');
+        const updateNotification = document.getElementById('updateNotification');
+        const notificationText = document.getElementById('notificationText');
+        const tickerContent = document.getElementById('tickerContent');
+
+        // Initialize the page
+        function initializePage() {
+            renderStories();
+            renderTrending();
+            renderAIUpdates();
+            startAutoUpdates();
+            
+            // Set up event listeners
+            pauseUpdatesBtn.addEventListener('click', toggleUpdates);
+            generateStoryBtn.addEventListener('click', generateNewStory);
+        }
+
+        // Render news stories
+        function renderStories() {
+            mainNews.innerHTML = '';
+            
+            stories.forEach(story => {
+                const storyElement = document.createElement('div');
+                storyElement.className = `news-card ${story.featured ? 'featured' : ''}`;
+                
+                storyElement.innerHTML = `
+                    <img src="${story.image}" alt="${story.title}" class="news-image">
+                    <div class="news-content">
+                        <span class="news-category">${story.category}</span>
+                        ${story.aiGenerated ? '<span class="ai-indicator"><i class="fas fa-robot"></i> AI Generated</span>' : ''}
+                        <h3 class="news-title">${story.title}</h3>
+                        <p>${story.content}</p>
+                        <div class="news-meta">
+                            <span><i class="far fa-clock"></i> ${story.timestamp}</span>
+                            <span><i class="far fa-eye"></i> ${story.views} views</span>
+                        </div>
+                    </div>
+                `;
+                
+                mainNews.appendChild(storyElement);
+            });
+        }
+
+        // Render trending list
+        function renderTrending() {
+            trendingList.innerHTML = '';
+            
+            trending.forEach(item => {
+                const listItem = document.createElement('li');
+                listItem.className = 'trending-item';
+                listItem.innerHTML = `<a href="#">${item}</a>`;
+                trendingList.appendChild(listItem);
+            });
+        }
+
+        // Render AI updates
+        function renderAIUpdates() {
+            aiUpdatesContainer.innerHTML = '';
+            
+            aiUpdates.forEach(update => {
+                const updateElement = document.createElement('div');
+                updateElement.className = 'news-card';
+                
+                updateElement.innerHTML = `
+                    <img src="${update.image}" alt="${update.title}" class="news-image">
+                    <div class="news-content">
+                        <span class="news-category">${update.category}</span>
+                        <span class="ai-indicator"><i class="fas fa-robot"></i> AI ${update.aiType}</span>
+                        <h3 class="news-title">${update.title}</h3>
+                        <p>${update.content}</p>
+                        <div class="news-meta">
+                            <span><i class="far fa-clock"></i> ${update.timestamp}</span>
+                            <span><i class="fas fa-chart-bar"></i> ${update.aiType}</span>
+                        </div>
+                    </div>
+                `;
+                
+                aiUpdatesContainer.appendChild(updateElement);
+            });
+        }
+
+        // Generate a new story using AI simulation
+        function generateNewStory() {
+            if (!isUpdating) return;
+            
+            const category = aiContent.categories[Math.floor(Math.random() * aiContent.categories.length)];
+            const location = aiContent.locations[Math.floor(Math.random() * aiContent.locations.length)];
+            const event = aiContent.events[Math.floor(Math.random() * aiContent.events.length)];
+            const outcome = aiContent.outcomes[Math.floor(Math.random() * aiContent.outcomes.length)];
+            
+            const newStory = {
+                id: stories.length + 1,
+                title: `${location} ${event} ${outcome}`,
+                category: category,
+                content: `The recent ${event} in ${location} has ${outcome}. Local residents and officials have expressed satisfaction with the outcomes, highlighting the positive impact on the community.`,
+                image: `https://images.unsplash.com/photo-${1500000000000 + Math.floor(Math.random() * 1000000000)}?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80`,
+                featured: Math.random() > 0.8, // 20% chance to be featured
+                aiGenerated: true,
+                timestamp: "Just now",
+                views: Math.floor(Math.random() * 100)
+            };
+            
+            // Add to beginning of stories array
+            stories.unshift(newStory);
+            
+            // Update story count
+            storyCount++;
+            storyCountElement.textContent = storyCount;
+            
+            // Update last scan time
+            updateLastScanTime();
+            
+            // Render updated stories
+            renderStories();
+            
+            // Show notification
+            showNotification(newStory.title);
+            
+            // Occasionally add to trending
+            if (Math.random() > 0.7) {
+                trending.unshift(newStory.title);
+                if (trending.length > 5) trending.pop();
+                renderTrending();
+            }
+            
+            // Occasionally add to breaking news ticker
+            if (Math.random() > 0.8) {
+                addToTicker(newStory.title);
+            }
+        }
+
+        // Add content to the breaking news ticker
+        function addToTicker(content) {
+            tickerContent.innerHTML += ` • ${content} • `;
+        }
+
+        // Update the last scan time display
+        function updateLastScanTime() {
+            const now = new Date();
+            lastScanTime.textContent = now.toLocaleTimeString();
+        }
+
+        // Show update notification
+        function showNotification(storyTitle) {
+            notificationText.textContent = storyTitle;
+            updateNotification.style.display = 'block';
+            
+            setTimeout(() => {
+                updateNotification.style.display = 'none';
+            }, 5000);
+        }
+
+        // Toggle auto-updates
+        function toggleUpdates() {
+            isUpdating = !isUpdating;
+            
+            if (isUpdating) {
+                updateStatus.innerHTML = '<i class="fas fa-sync-alt"></i> Live Updates Active';
+                updateStatus.classList.remove('updating');
+                pauseUpdatesBtn.textContent = 'Pause Updates';
+                startAutoUpdates();
+            } else {
+                updateStatus.innerHTML = '<i class="fas fa-pause"></i> Updates Paused';
+                updateStatus.classList.add('updating');
+                pauseUpdatesBtn.textContent = 'Resume Updates';
+                clearInterval(updateInterval);
+            }
+        }
+
+        // Start automatic updates
+        function startAutoUpdates() {
+            clearInterval(updateInterval);
+            
+            if (isUpdating) {
+                updateInterval = setInterval(() => {
+                    // 30% chance to generate a new story on each interval
+                    if (Math.random() > 0.7) {
+                        generateNewStory();
+                    }
+                }, 15000); // Update every 15 seconds
+            }
+        }
+
+        // Add smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Initialize the page when loaded
+        window.addEventListener('DOMContentLoaded', initializePage);
+    </script>
+</body>
+</html>
